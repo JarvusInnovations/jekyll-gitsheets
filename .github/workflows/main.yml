@@ -1,26 +1,35 @@
-name: Ruby
+name: CI
 
 on:
   push:
     branches:
-      - master
-
+      - develop
+      - main
   pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
-    name: Ruby ${{ matrix.ruby }}
+    name: Ruby ${{ matrix.ruby }} / Jekyll ${{ matrix.jekyll }}
     strategy:
+      fail-fast: false
       matrix:
         ruby:
-          - '4.0.10'
-
+          - "3.2"
+          - "3.3"
+          - "3.4"
+          - "4.0"
+        jekyll:
+          - "4.3"
+          - "4.4"
+    env:
+      # setup-ruby reads this at the job level for every step
+      BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/jekyll-${{ matrix.jekyll }}.gemfile
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Set up Ruby
@@ -28,5 +37,20 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
-      - name: Run the default task
-        run: bundle exec rake
+      - name: Run specs
+        run: bundle exec rspec
+
+  lint:
+    runs-on: ubuntu-latest
+    name: RuboCop
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+      - name: Run RuboCop
+        run: bundle exec rubocop
