@@ -1,0 +1,15 @@
+# frozen_string_literal: true
+
+# CI runs the specs against each supported Jekyll minor version:
+#   BUNDLE_GEMFILE=gemfiles/jekyll-4.3.gemfile bundle install && bundle exec rake
+
+eval_gemfile "../Gemfile"
+
+gem "jekyll", "~> 4.3.0"
+
+# Jekyll 4.3 loads standard libraries that Ruby 3.4 moved out of the default
+# gems; Jekyll 4.4 declares them itself.
+gem "base64"
+gem "bigdecimal"
+gem "csv"
+gem "logger"

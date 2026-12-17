@@ -12,3 +12,6 @@
 
 # vendored gems (bundle config path)
 /vendor/
+
+# per-Jekyll-version gemfiles resolve fresh on each Ruby in CI
+/gemfiles/*.lock

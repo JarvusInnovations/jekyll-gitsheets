@@ -1,0 +1,8 @@
+# frozen_string_literal: true
+
+# CI runs the specs against each supported Jekyll minor version:
+#   BUNDLE_GEMFILE=gemfiles/jekyll-4.4.gemfile bundle install && bundle exec rake
+
+eval_gemfile "../Gemfile"
+
+gem "jekyll", "~> 4.4.0"

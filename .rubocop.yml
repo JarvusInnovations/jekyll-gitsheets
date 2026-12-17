@@ -32,3 +32,4 @@ Metrics/CyclomaticComplexity:
 Naming/FileName:
   Exclude:
     - "lib/jekyll-gitsheets.rb"
+    - "gemfiles/*.gemfile"
