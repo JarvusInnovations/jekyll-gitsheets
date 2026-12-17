@@ -1,0 +1,6 @@
+title: Fixture site
+markdown: kramdown
+collections:
+  datasets:
+    output: true
+    permalink: /datasets/:name/

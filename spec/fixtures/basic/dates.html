@@ -1,0 +1,5 @@
+---
+permalink: /dates/
+---
+{% for d in site.datasets %}{{ d.title }}={{ d.modified | date: "%B %-d, %Y" }};{% endfor %}
+published={{ site.datasets | where: "slug", "bus-stops" | map: "published" | first | date: "%Y-%m-%d %H:%M %z" }}

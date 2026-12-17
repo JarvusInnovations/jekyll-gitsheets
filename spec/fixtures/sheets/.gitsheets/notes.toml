@@ -1,0 +1,8 @@
+# A markdown sheet whose root is not a collection directory.
+[gitsheet]
+root = "notes"
+path = "${{ slug }}"
+
+[gitsheet.format]
+type = "markdown"
+body = "body"

@@ -1,0 +1,39 @@
+[gitsheet]
+root = "_datasets"
+path = "${{ slug }}"
+
+[gitsheet.format]
+type = "markdown"
+body = "body"
+
+[gitsheet.schema]
+type = "object"
+required = ["slug", "title", "resources"]
+additionalProperties = false
+
+[gitsheet.schema.properties.slug]
+type = "string"
+pattern = "^[a-z0-9-]+$"
+
+[gitsheet.schema.properties.title]
+type = "string"
+minLength = 1
+
+[gitsheet.schema.properties.modified]
+type = "string"
+format = "date"
+
+[gitsheet.schema.properties.body]
+type = "string"
+minLength = 1
+
+[gitsheet.schema.properties.resources]
+type = "array"
+minItems = 1
+
+[gitsheet.schema.properties.resources.items]
+type = "object"
+required = ["name", "format"]
+
+[gitsheet.schema.properties.resources.items.properties.format]
+enum = ["CSV", "JSON", "SHP"]
