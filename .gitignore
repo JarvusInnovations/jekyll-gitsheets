@@ -9,3 +9,6 @@
 
 # rspec failure tracking
 .rspec_status
+
+# vendored gems (bundle config path)
+/vendor/
