@@ -1,0 +1,8 @@
+# Each dataset's description is the markdown body, stored as `notes`.
+[gitsheet]
+root = "_datasets"
+path = "${{ slug }}"
+
+[gitsheet.format]
+type = "markdown"
+body = "notes"

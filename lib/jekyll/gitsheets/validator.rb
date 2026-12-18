@@ -67,15 +67,8 @@ module Jekyll
         raise FrontMatterError, "no closing +++ line" unless data
 
         record = FrontMatter.json_safe(data)
-        record[sheet.body_field] = record_body(body) if sheet.body_field
+        record[sheet.body_field] = FrontMatter.record_body(body) if sheet.body_field
         record
-      end
-
-      # gitsheets drops up to two leading newlines and one trailing newline
-      # from the body.
-      def record_body(body)
-        body = body.delete_prefix("\n").delete_prefix("\n")
-        body.delete_suffix("\n")
       end
 
       def format_error(file, error)
