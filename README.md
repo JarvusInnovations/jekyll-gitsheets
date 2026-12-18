@@ -55,16 +55,23 @@ A sheet maps to a collection when it is a markdown sheet (`[gitsheet.format] typ
 
 The plugin reads `.gitsheets/*.toml` from the site's source directory. The sheet's `root` is relative to that directory, so keep `.gitsheets/` next to `_config.yml`.
 
-The body field (`body = "body"` above) is the markdown after the front matter. Jekyll renders it as the document's content; it is not in `page.body`.
+### The body field
+
+The body field (`body = "body"` above) names the record field gitsheets keeps as the markdown after the front matter. The plugin gives each record of a markdown sheet that field too, with the value gitsheets itself reads: the body without the blank line after the closing `+++` and without the file's final newline. A sheet with `body = "notes"` gives its records `page.notes`, so templates read every field of the record the same way, wherever gitsheets stores it. If the front matter also sets that field, the body wins.
+
+The body is still the document's content as well, so `{{ content }}` and `page.excerpt` work as on any Jekyll page. When layouts render the body field and nothing else should show the body, set `content: false` (below).
+
+This is automatic because the sheet's config already says which field the body is, and it only adds a field. A site that lists every field of a page (a JSON dump of `page`, say) will see the new one.
 
 ### Configuration
 
-Both options are off by default.
+None of these is set by default.
 
 ```yaml
 gitsheets:
   validate: true      # check records against each sheet's schema
   collections: auto   # register a collection for each undeclared sheet
+  content: false      # the body is only the sheet's body field; each record's content is empty
 ```
 
 **`validate: true`** checks every record of every markdown sheet against the sheet's inline `[gitsheet.schema]` after Jekyll reads the site. Records that fail stop the build with one line per problem:
@@ -77,6 +84,8 @@ Gitsheets: _datasets/bad.md: slug: string at `/slug` does not match pattern: ^[a
 The record checked is the one gitsheets itself would read: the front matter plus the body under the body field, with TOML dates as ISO 8601 strings. A schema without `$schema` is checked as draft-07, the default of the validator gitsheets uses. Every `.md` file under the sheet's root is checked, so a file with YAML front matter there is reported too.
 
 **`collections: auto`** registers a collection for each markdown sheet whose root is a `_<name>` directory the site has not declared. A collection registered this way has Jekyll's defaults, so its documents are readable as `site.<name>` but are not written as pages. To give it output or permalinks, declare it in `collections:`; a declared collection is left alone.
+
+**`content: false`** makes the body only the sheet's body field: each record's content is empty, so `{{ content }}` renders nothing and `page.excerpt` is empty. Use it when layouts render the body field (`page.notes`) and the body should not appear a second time, for example in a description meta tag built from the excerpt.
 
 ## Limits
 

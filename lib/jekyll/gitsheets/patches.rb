@@ -19,6 +19,12 @@ module Jekyll
       # Collection documents. An error raised here goes through Jekyll's own
       # Document#handle_read_error, so it is logged and fails the build only
       # under `strict_front_matter: true`, the same as bad YAML.
+      #
+      # A record of a markdown sheet also gets its body as the sheet's body
+      # field ([gitsheet.format] body), the value gitsheets itself reads, so
+      # templates see every field of the record. With
+      # `gitsheets: { content: false }` the body is that field only and the
+      # document's content is empty.
       module DocumentReader
         private
 
@@ -29,8 +35,14 @@ module Jekyll
           data, body = FrontMatter.split(content)
           return unless data
 
+          data = FrontMatter.liquid_safe(data)
+          sheet = Sheet.for_path(site, path)
+          if sheet&.body_field
+            data[sheet.body_field] = FrontMatter.record_body(body)
+            body = "" if Gitsheets.setting(site, "content") == false
+          end
           self.content = body
-          merge_data!(FrontMatter.liquid_safe(data), source: "TOML front matter")
+          merge_data!(data, source: "TOML front matter")
         end
       end
 

@@ -71,6 +71,25 @@ module Jekyll
         match && match[1]
       end
 
+      # The markdown sheet whose root holds the file at `path` (absolute),
+      # or nil. Sheet configs are read once per site and cached until the
+      # site resets.
+      def self.for_path(site, path)
+        @cache ||= {}
+        sheets = (@cache[site] ||= all(site).select(&:markdown?))
+        sheets.find { |sheet| sheet.record_path?(site, path) }
+      end
+
+      def self.reset(site)
+        @cache&.delete(site)
+      end
+
+      # True when `path` (absolute) is one of this sheet's record files.
+      def record_path?(site, path)
+        base = root == "." ? site.source : File.join(site.source, root)
+        path.start_with?("#{base}/") && path.end_with?(extension)
+      end
+
       # Paths of this sheet's record files, absolute and sorted.
       def record_paths(site)
         base = root == "." ? site.source : File.join(site.source, root)

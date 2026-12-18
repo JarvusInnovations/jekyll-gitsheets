@@ -26,6 +26,7 @@ require_relative "gitsheets/validator"
 Jekyll::Gitsheets::Patches.apply!
 
 Jekyll::Hooks.register :site, :after_reset do |site|
+  Jekyll::Gitsheets::Sheet.reset(site)
   Jekyll::Gitsheets::Collections.register(site)
 end
 

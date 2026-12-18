@@ -44,6 +44,13 @@ module Jekyll
         [parse(match[1]), match.post_match]
       end
 
+      # The body as gitsheets reads it into the sheet's body field: the
+      # blank line gitsheets writes after the closing +++ (up to two
+      # newlines) and the file's final newline are framing, not text.
+      def record_body(body)
+        body.delete_prefix("\n").delete_prefix("\n").delete_suffix("\n")
+      end
+
       def parse(toml)
         Tomlrb.parse(toml)
       rescue Tomlrb::ParseError => e

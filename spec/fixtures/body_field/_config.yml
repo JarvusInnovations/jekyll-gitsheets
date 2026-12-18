@@ -1,0 +1,14 @@
+title: Body field fixture
+markdown: kramdown
+collections:
+  datasets:
+    output: true
+    permalink: /datasets/:name/
+  notes:
+    output: true
+    permalink: /notes/:name/
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: record
